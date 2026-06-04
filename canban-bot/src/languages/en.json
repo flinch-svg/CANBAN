@@ -1,0 +1,25 @@
+{
+  "general": {
+    "no_permission": "You don't have permission to use this command.",
+    "guild_only": "This command can only be used in a server.",
+    "bot_no_permission": "I don't have permission to do that.",
+    "error": "An error occurred. Please try again.",
+    "not_found": "Not found.",
+    "success": "Success!",
+    "cancelled": "Cancelled.",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "mod": {
+    "kick_success": "Successfully kicked {user}.",
+    "ban_success": "Successfully banned {user}.",
+    "mute_success": "Muted {user} for {duration}.",
+    "warn_success": "Warned {user}. They now have {count} warnings.",
+    "cannot_moderate": "You cannot moderate this user."
+  },
+  "economy": {
+    "no_balance": "You don't have enough coins.",
+    "daily_claimed": "You've already claimed your daily today.",
+    "work_success": "{action} and earned {amount} coins."
+  }
+}

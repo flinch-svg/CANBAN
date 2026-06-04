@@ -1,0 +1,25 @@
+{
+  "general": {
+    "no_permission": "No tienes permiso para usar este comando.",
+    "guild_only": "Este comando solo se puede usar en un servidor.",
+    "bot_no_permission": "No tengo permiso para hacer eso.",
+    "error": "Ocurrió un error. Inténtalo de nuevo.",
+    "not_found": "No encontrado.",
+    "success": "¡Éxito!",
+    "cancelled": "Cancelado.",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar"
+  },
+  "mod": {
+    "kick_success": "Expulsado {user} correctamente.",
+    "ban_success": "Baneado {user} correctamente.",
+    "mute_success": "Silenciado {user} por {duration}.",
+    "warn_success": "Advertido {user}. Ahora tiene {count} advertencias.",
+    "cannot_moderate": "No puedes moderar a este usuario."
+  },
+  "economy": {
+    "no_balance": "No tienes suficientes monedas.",
+    "daily_claimed": "Ya reclamaste tu recompensa diaria hoy.",
+    "work_success": "{action} y ganaste {amount} monedas."
+  }
+}
