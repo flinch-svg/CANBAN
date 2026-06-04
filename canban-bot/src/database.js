@@ -1,4 +1,4 @@
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite');
 const path = require('path');
 const fs = require('fs');
 const logger = require('./utils/logger');
@@ -7,9 +7,9 @@ const dbPath = process.env.DATABASE_URL || 'data/canban.db';
 const dbDir = path.dirname(dbPath);
 if (!fs.existsSync(dbDir)) fs.mkdirSync(dbDir, { recursive: true });
 
-const db = new Database(dbPath);
-db.pragma('journal_mode = WAL');
-db.pragma('foreign_keys = ON');
+const db = new DatabaseSync(dbPath);
+db.exec("PRAGMA journal_mode = WAL");
+db.exec("PRAGMA foreign_keys = ON");
 
 function init() {
   db.exec(`
@@ -299,23 +299,43 @@ function init() {
   logger.info('Database initialized');
 }
 
+// Prepared statements — populated after init() creates the tables
+let _getGuild, _insertGuild, _getUser, _insertUser;
+
+function _lazyInit() {
+  if (_getGuild) return;
+  _getGuild   = db.prepare('SELECT * FROM guilds WHERE id = ?');
+  _insertGuild = db.prepare('INSERT OR IGNORE INTO guilds (id) VALUES (?)');
+  _getUser    = db.prepare('SELECT * FROM users WHERE id = ?');
+  _insertUser  = db.prepare('INSERT OR IGNORE INTO users (id) VALUES (?)');
+}
+
 // Guild helpers
-const getGuild = db.prepare('SELECT * FROM guilds WHERE id = ?');
-const insertGuild = db.prepare(`INSERT OR IGNORE INTO guilds (id) VALUES (?)`);
-const updateGuild = (id, col, val) => db.prepare(`UPDATE guilds SET ${col} = ?, updated_at = strftime('%s','now') WHERE id = ?`).run(val, id);
+function getGuild(guildId) {
+  _lazyInit();
+  return _getGuild.get(guildId);
+}
+
+function updateGuild(id, col, val) {
+  db.prepare(`UPDATE guilds SET ${col} = ?, updated_at = strftime('%s','now') WHERE id = ?`).run(val, id);
+}
 
 function ensureGuild(guildId) {
-  insertGuild.run(guildId);
-  return getGuild.get(guildId);
+  _lazyInit();
+  _insertGuild.run(guildId);
+  return _getGuild.get(guildId);
 }
 
 // User helpers
-const getUser = db.prepare('SELECT * FROM users WHERE id = ?');
-const insertUser = db.prepare('INSERT OR IGNORE INTO users (id) VALUES (?)');
+function getUser(userId) {
+  _lazyInit();
+  return _getUser.get(userId);
+}
 
 function ensureUser(userId) {
-  insertUser.run(userId);
-  return getUser.get(userId);
+  _lazyInit();
+  _insertUser.run(userId);
+  return _getUser.get(userId);
 }
 
 function updateUser(id, col, val) {
